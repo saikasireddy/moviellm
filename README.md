@@ -1,4 +1,4 @@
-# MovieLLM - AI Movie Plot Generator
+# Fine tuned llm into MovieLLM - AI Movie Plot Generator
 
 Generate creative 200-300 word movie plots from genre and keywords using a fine-tuned Llama 3.1 8B model.
 
