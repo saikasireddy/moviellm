@@ -1,0 +1,65 @@
+# Python
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Model files (large binary files)
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+llama-3.1-8b-instruct.Q4_K_M.gguf
+
+# Ollama
+.ollama/
+
+# Training outputs
+outputs/
+checkpoints/
+runs/
+
+# Data files (if sensitive)
+# data/
+# *.jsonl
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.cache/
+
+# ngrok
+ngrok.yml
+ngrok
+
+# Environment variables
+.env
+.env.local
+
+# Claude Code plans
+.claude/
+
+# Background task outputs
+/tmp/

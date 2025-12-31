@@ -1,0 +1,42 @@
+# MovieLLM Fine-tuning Configuration
+# Optimized for Llama 3.1 8B with small dataset (100 examples)
+
+model:
+  name: "meta-llama/Llama-3.1-8B-Instruct"
+  use_peft: true  # Use Parameter-Efficient Fine-Tuning (LoRA)
+  peft_config:
+    r: 8  # Lower rank to prevent overfitting on small dataset
+    lora_alpha: 16  # Adjusted ratio
+    target_modules: ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
+    lora_dropout: 0.1  # Higher dropout for regularization
+    bias: "none"
+    task_type: "CAUSAL_LM"
+
+training:
+  output_dir: "./outputs/moviellm"
+  num_train_epochs: 5  # More epochs for small dataset
+  per_device_train_batch_size: 1  # Fit in T4 memory with 4-bit quantization
+  per_device_eval_batch_size: 1
+  gradient_accumulation_steps: 8  # Effective batch size = 8
+  learning_rate: 5e-5  # Lower learning rate to prevent overfitting
+  warmup_steps: 20  # ~20% of 80 training examples
+  logging_steps: 5
+  save_steps: 20
+  eval_steps: 20
+  save_total_limit: 2
+  fp16: false
+  bf16: true  # Better for Ampere+ GPUs (T4, A100)
+  optim: "paged_adamw_8bit"  # Memory-efficient optimizer
+  weight_decay: 0.01  # Regularization
+  max_grad_norm: 1.0
+  evaluation_strategy: "steps"
+  save_strategy: "steps"
+  load_best_model_at_end: true  # Use best checkpoint, not last
+  metric_for_best_model: "loss"
+  greater_is_better: false
+
+data:
+  train_file: "./data/train.jsonl"
+  validation_file: "./data/validation.jsonl"
+  max_seq_length: 768  # 200-300 word plots + chat template overhead
+
